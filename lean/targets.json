@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4c302374551dc10ea4a1a32f92dfeca05b2f474fe31d7aafb71f001bba35c856",
-      "source": {
-        "revision": "cfe65f2654280718ccfc9117ea3cf5f95739d1c4",
-        "path": "README.md",
-        "sha256": "85199708a7159471dbb1dfed19a8955927718e427cb961e7697ec55a900e6830",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Erdős, section VI, author-archive PDF page 11, the paragraph singling out order ten.",
-        "prior_credit": "Erdős identified order ten as the first unresolved case and expected nonexistence. Lam, Thiel and Swiercz ruled out order ten. Bright and coauthors independently supplied checkable SAT nonexistence certificates."
-      },
       "reading": {
         "en": {
           "statement": "Does a nondegenerate finite projective plane of order $10$ exist? The written answer is negative.",
@@ -35,7 +23,43 @@
           "title": "十阶有限射影平面的存在性",
           "value": "固定历史上最先待定的阶，为重建已知不存在性证明提供精确目标。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "阶十令每点度数与每线点数为十一。三角形三边并集有三十点，可从一百一十一点中选择第四点。退化、小阶和无限结构均被排除。",
+        "correspondence": {
+          "conclusion": "存在一个阶恰为十的平面。文献否定整条存在式，英中题面第二句记录这一研究结果。",
+          "correspondence": "原刊区组和 Lean 平面相互构造。区组中每点的复现数为十一，由此得到线对相交。Mathlib 的阶与基数定理给出反向所需的块大小和块数。",
+          "definitions": "十一元块作线，块成员关系作点线关联。对偶的唯一相交性质由原刊的点对条件和计数推出。",
+          "hypotheses": "要求点线有限、不同点唯一连线、不同线唯一相交以及非退化。Lean 以两个有限枚举和同一关联上的 Mathlib 平面结构编码。",
+          "reviewer": "site-review-bhATqwikuA5VqC6_-6cskjKza2SGLMDGGSNamGFSyqM",
+          "scope": "只涉及十阶的完全存在性问题，覆盖该阶任意有限射影平面。先前解答对若干码字情形的区分用于穷尽证明。",
+          "source_statement": "Erdős 1981 年第 VI 节第 11 页先问每对点恰在一块的等大区组系统是否存在，下一段明确取 k 等于十。"
+        },
+        "dependencies": "读取固定 Mathlib 提交中的 Configuration 定义和计数结果。文献依据来自 Erdős 第六节、Lam 第 1 至 4 节及 Bright 第 1 至 6 节所列的数学归约和 SAT 证书。",
+        "domains": "P、L 是可选的有限类型，Membership P L 给出命题值关联，order 取自然数。所有候选有限点线集均可在 Type 中通过重编号表达。",
+        "evidence": {
+          "audit_sha256": "044d3f28bab8d1894fe45b31624e7ac0e723d2bb3cb004b3d261c237485fb30c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1e67da0f31b31af84b1c2002af4fb47302b8920c2710d79310daa887c9836d58"
+        },
+        "nonvacuity": "正向目标直接要求构造见证。Lam 的排除和 Bright 的复核均从任意见证推出一个必被排除的配置，因而否证完整的存在命题。",
+        "preparer": "site-publication-cfe65f2654280718ccfc9117ea3cf5f95739d1c4",
+        "reviewer": "site-review-bhATqwikuA5VqC6_-6cskjKza2SGLMDGGSNamGFSyqM",
+        "source_sha256": "85199708a7159471dbb1dfed19a8955927718e427cb961e7697ec55a900e6830",
+        "target_digest": "4c302374551dc10ea4a1a32f92dfeca05b2f474fe31d7aafb71f001bba35c856"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős, section VI, author-archive PDF page 11, the paragraph singling out order ten.",
+        "path": "README.md",
+        "prior_credit": "Erdős identified order ten as the first unresolved case and expected nonexistence. Lam, Thiel and Swiercz ruled out order ten. Bright and coauthors independently supplied checkable SAT nonexistence certificates.",
+        "revision": "cfe65f2654280718ccfc9117ea3cf5f95739d1c4",
+        "sha256": "85199708a7159471dbb1dfed19a8955927718e427cb961e7697ec55a900e6830"
+      },
+      "state": "ready",
+      "target_digest": "4c302374551dc10ea4a1a32f92dfeca05b2f474fe31d7aafb71f001bba35c856"
     }
   }
 }
