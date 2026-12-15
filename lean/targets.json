@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-085748-B231-ProjectivePlaneOfOrderTenExists",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4c302374551dc10ea4a1a32f92dfeca05b2f474fe31d7aafb71f001bba35c856",
+      "source": {
+        "revision": "36a4971fc3922c3574fc69868654f721bb5a79a5",
+        "path": "README.md",
+        "sha256": "1047d43fffac942769abf9acbdf63e4c6ffceae9cb3e9b3b1443e4bfb7865069",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős, section VI, author-archive PDF page 11, the paragraph singling out order ten.",
+        "prior_credit": "Erdős identified order ten as the first unresolved case and expected nonexistence. Lam, Thiel and Swiercz ruled out order ten. Bright and coauthors independently supplied checkable SAT nonexistence certificates."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does a nondegenerate finite projective plane of order $10$ exist? The written answer is negative.",
+          "title": "Existence of a projective plane of order ten",
+          "value": "The proposition isolates the historical first undecided order and gives a precise target for reconstructing the known nonexistence proof."
+        },
+        "zh": {
+          "statement": "是否存在阶为 $10$ 的非退化有限射影平面？文献已给出否定答案。",
+          "title": "十阶有限射影平面的存在性",
+          "value": "固定历史上最先待定的阶，为重建已知不存在性证明提供精确目标。"
+        }
+      }
+    }
+  }
 }
