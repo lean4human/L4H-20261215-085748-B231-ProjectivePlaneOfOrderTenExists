@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "区组交数至多为一。固定一个区组，它的十一点各计十个其他区组，计数互不重叠，因此其余一百一十块全部与该区组相交。",
+      "clause": "order-ten-existence",
+      "conclusion": "正向命题存在阶恰为十的非退化有限射影平面。中英文的否定答案一句说明文献结论，证明该存在式的否定即可回答原问。",
+      "definitions": "原刊的点是集合元素，十一元区组是直线，点属于区组就是关联。Lean 用点线类型之间的 Membership 表示该关系。",
+      "dependencies": "由有限射影平面的基数和关联定理得到原刊区组系统。反向由区组的双重计数和四点构型建立同一数学对象。",
+      "hypotheses": "原问的每对不同点恰落在一个区组中。取固定的一点，其余一百一十点按含该点的区组分成十元组，因此该点在十一块上。",
+      "nonvacuity": "目标是存在句，任何见证都必须给出有限点线结构并满足阶等式。没有先假定对象存在再使结论随条件空真。",
+      "quantifiers": "最外层同时存在点类型、线类型、关联、双方有限枚举以及同一关联上的平面结构。阶等式约束这组见证。",
+      "scope_and_credit": "Erdős 在 1981 年第六节点名十阶并预期不存在。Lam 等解决这一阶。一般的素数幂必要性涉及原刊的另一层提问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限类型可包括空类型，后续 ProjectivePlane 的 exists_config 要求点和线见证，排除了空点集或空线集。",
+      "clause": "finite-incidence",
+      "conclusion": "这部分把存在对象限定为有限的点线关联结构。十阶的确切点线数由阶和射影平面公理推出，属于后续计数条件。",
+      "definitions": "有限枚举证实全体点和全体线有限。Membership 的命题值只指定点在线上，固定构型中的直线可取其包含的点集。",
+      "dependencies": "Fintype 见证提供 Mathlib 计数定理需要的 Finite 实例。由两点关联唯一性，含十一点的不同直线具有不同的点集。",
+      "hypotheses": "点线类型和关联均可任意选取。有限性以外的平面公理由下一个结构见证承担，已经选择的同一关联贯穿全式。",
+      "nonvacuity": "任何有限的原刊区组系统可将点和区组分别编号并构造有限见证，因此限制在 Lean 的 Type 不损失原题候选。",
+      "quantifiers": "两个 Fintype 见证分别依赖已选的 P 和 L，Membership 也依赖这两个类型。两种有限性和关联来自同一候选平面。",
+      "scope_and_credit": "这些数据适用于所有十阶有限射影平面，包括任意重编号的对象。Lam 等用相同的点线集合构造有限零一关联矩阵。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "十阶三角形三边各十一点，三个两两交点互异且没有公共三线交点，故并集只有三十点。全平面一百一十一点，存在第四点。",
+      "clause": "projective-plane-axioms",
+      "conclusion": "在阶十，结构见证给出双向唯一关联及四点条件。取一条线上的两个不同点和一个线外点组成三角形，再取三边之外的一点。",
+      "definitions": "Mathlib 通过 exists_config 表达额外的非退化构型。给定任意三点不共线的四点 a、b、c、d，可取三点 a、b、c 和三线 ad、bc、bd 满足具体八项关联条件。",
+      "dependencies": "唯一关联使用 HasLines.existsUnique_line 和 HasPoints.existsUnique_point。四点论证还使用 pointCount_eq 与 card_points。",
+      "hypotheses": "结构继承 Nondegenerate 的线外点和点外线条件。经典四点公理也给出这两项，前者取线外的四点之一，后者可在四点所定的三角形边中选择。",
+      "nonvacuity": "线外点与三角形三边外点的选择分别由关联公理和基数保证。四个构型点彼此不同，排除了全部或除一个点外均共线的退化结构。",
+      "quantifiers": "HasLines 和 HasPoints 分别针对所有不同点对和不同线对给出存在性。Nondegenerate 的关联公理给出各自的唯一性。",
+      "scope_and_credit": "中英文用标准四点公理表述。这里证明它与固定 Mathlib 构型在十阶目标上的对应，适用范围包含书面否证排除的全部对象。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阶约束是自然数恰等于十。阶零、阶一、其他有限阶及无限平面均无法满足整组见证条件，关联矩阵大小也固定。",
+      "clause": "order-and-cardinalities",
+      "conclusion": "十加一为十一，十的平方加十加一为一百一十一。card_points 和 card_lines 分别核定冻结稿两种语言的点数和线数。",
+      "definitions": "Mathlib 的自然数值 order 由一个点上的直线数减一得到。有限平面的 pointCount_eq 把同一阶还原为任意直线的点数减一。",
+      "dependencies": "固定 Mathlib 的 order、pointCount_eq、lineCount_eq、two_lt_pointCount、card_points 和 card_lines 连接定义与双语算式。",
+      "hypotheses": "计数使用有限的点和线以及 ProjectivePlane 的公理。四点非退化条件保证所讨论的有限阶至少为二。",
+      "nonvacuity": "小阶的标准例子说明有限平面公理本身可满足。把同一结构的阶固定为十形成可被肯定或否定的独立存在断言。",
+      "quantifiers": "阶等式作用于之前存在量化得到的平面。对该平面的每一点、每条线，标准计数定理分别给出十一条过点直线和十一点。",
+      "scope_and_credit": "Erdős 的十一元区组和 Lam 等的一百一十一行列的零一矩阵描述同一阶。Bright 的编码只用于随后证明目标的否定。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1e67da0f31b31af84b1c2002af4fb47302b8920c2710d79310daa887c9836d58",
+  "repository": "lean4human/L4H-20261215-085748-B231-ProjectivePlaneOfOrderTenExists",
+  "reviewer_operation": "site-review-bhATqwikuA5VqC6_-6cskjKza2SGLMDGGSNamGFSyqM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结稿的存在问、有限点线、唯一关联、非退化和阶数公式全部能对回 Lean。Erdős 档案第 11 页令阶十时有一百一十一点和同数十一元块，每对点恰在一块。每点在十一块，任意两块最多共一点，固定块上的十一点共与一百一十块相交，因此也有线对唯一交点。三角形的三条边仅覆盖三十点，故可取第四点，符合冻结稿的非退化条件。反向由固定 Mathlib 的计数定理和点对公理恢复原刊区组。Lam 等先用既有排除令重量十二、十五、十六的码字数为零，重量枚举因此迫使假想平面有二万四千六百七十五个重量十九码字。六十六种起始型中二十一种此前排除，余下四十五种由论文搜索排除。Bright 等用 Carter 等人的结构归约，把可能性穷尽为重量十五、重量十六和原始重量十九。两篇 2020 年论文分别提供前两类证书，2021 年论文提供最后一类的枚举和不可扩张证书。完整结论覆盖任意阶十见证。SAT 编码与归约中的数学前提仍需作为书面依据。英中题面的文献状态句与证书限度均已核对。",
+  "source_digest": "85199708a7159471dbb1dfed19a8955927718e427cb961e7697ec55a900e6830",
+  "target_id": "proposition"
+}

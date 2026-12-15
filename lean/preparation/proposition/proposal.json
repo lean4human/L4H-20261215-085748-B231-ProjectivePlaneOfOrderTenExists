@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does a nondegenerate finite projective plane of order $10$ exist?",
+      "id": "order-ten-existence",
+      "lean_fragment": "∃ (P L : Type) (incidence : Membership P L) (_ : Fintype P) (_ : Fintype L)\n    (plane : @Configuration.ProjectivePlane P L incidence),\n    @Configuration.ProjectivePlane.order P L incidence plane = 10",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nondegenerate finite projective plane has finitely many points and lines.",
+      "id": "finite-incidence",
+      "lean_fragment": "∃ (P L : Type) (incidence : Membership P L) (_ : Fintype P) (_ : Fintype L)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two distinct points lie on exactly one common line, two distinct lines meet in exactly one point, and there are four points with no three collinear.",
+      "id": "projective-plane-axioms",
+      "lean_fragment": "(plane : @Configuration.ProjectivePlane P L incidence)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For order $q\\ge 2$, each line has $q+1$ points and the plane has $q^2+q+1$ points. For $q=10$ there are $111$ points and $111$ lines, each with $11$ points.",
+      "id": "order-and-cardinalities",
+      "lean_fragment": "@Configuration.ProjectivePlane.order P L incidence plane = 10",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cfe65f2654280718ccfc9117ea3cf5f95739d1c4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement records the positive existence question for arbitrary finite incidence structures. Its negation is the proposition established by the literature.",
+      "credit": "Erdős singled out the question in 1981. Lam, Thiel and Swiercz completed the computational exclusion in 1989 using earlier codeword results. Bright and coauthors completed an independent SAT based resolution using their earlier certificates for two other cases.",
+      "motivation": "Order ten was the first order whose existence remained undecided in Erdős's survey. Each line in such a plane would contain eleven points and each pair of points would determine one line.",
+      "statement": "Does a nondegenerate finite projective plane of order $10$ exist? The written answer is negative.",
+      "title": "Existence of a projective plane of order ten"
+    },
+    "zh": {
+      "contribution": "Lean 固定正向存在问题，候选覆盖任意有限点线关联结构。文献结论对应这个存在命题的否定。",
+      "credit": "Erdős 于一九八一年点名十阶。Lam、Thiel 和 Swiercz 结合早期码字结果，于一九八九年完成穷尽排除。Bright 等结合先前对重量十五与十六码字的证书，给出了可独立检查的布尔可满足性复核。",
+      "motivation": "在 Erdős 的综述中，十是存在性最先未决的阶。若这种平面存在，每条直线有十一个点，任意两个不同的点决定一条直线。",
+      "statement": "是否存在阶为 $10$ 的非退化有限射影平面？文献已给出否定答案。",
+      "title": "十阶有限射影平面的存在性"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-085748-B231-ProjectivePlaneOfOrderTenExists",
+  "review_scope": {
+    "boundary_cases": "阶十令每点度数与每线点数为十一。三角形三边并集有三十点，可从一百一十一点中选择第四点。退化、小阶和无限结构均被排除。",
+    "correspondence": {
+      "conclusion": "存在一个阶恰为十的平面。文献否定整条存在式，英中题面第二句记录这一研究结果。",
+      "correspondence": "原刊区组和 Lean 平面相互构造。区组中每点的复现数为十一，由此得到线对相交。Mathlib 的阶与基数定理给出反向所需的块大小和块数。",
+      "definitions": "十一元块作线，块成员关系作点线关联。对偶的唯一相交性质由原刊的点对条件和计数推出。",
+      "hypotheses": "要求点线有限、不同点唯一连线、不同线唯一相交以及非退化。Lean 以两个有限枚举和同一关联上的 Mathlib 平面结构编码。",
+      "reviewer": "site-review-bhATqwikuA5VqC6_-6cskjKza2SGLMDGGSNamGFSyqM",
+      "scope": "只涉及十阶的完全存在性问题，覆盖该阶任意有限射影平面。先前解答对若干码字情形的区分用于穷尽证明。",
+      "source_statement": "Erdős 1981 年第 VI 节第 11 页先问每对点恰在一块的等大区组系统是否存在，下一段明确取 k 等于十。"
+    },
+    "dependencies": "读取固定 Mathlib 提交中的 Configuration 定义和计数结果。文献依据来自 Erdős 第六节、Lam 第 1 至 4 节及 Bright 第 1 至 6 节所列的数学归约和 SAT 证书。",
+    "domains": "P、L 是可选的有限类型，Membership P L 给出命题值关联，order 取自然数。所有候选有限点线集均可在 Type 中通过重编号表达。",
+    "nonvacuity": "正向目标直接要求构造见证。Lam 的排除和 Bright 的复核均从任意见证推出一个必被排除的配置，因而否证完整的存在命题。",
+    "preparer": "site-publication-cfe65f2654280718ccfc9117ea3cf5f95739d1c4",
+    "reviewer": "site-review-bhATqwikuA5VqC6_-6cskjKza2SGLMDGGSNamGFSyqM",
+    "source_sha256": "85199708a7159471dbb1dfed19a8955927718e427cb961e7697ec55a900e6830",
+    "target_digest": "4c302374551dc10ea4a1a32f92dfeca05b2f474fe31d7aafb71f001bba35c856"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős, section VI, author-archive PDF page 11, the paragraph singling out order ten.",
+    "path": "README.md",
+    "prior_credit": "Erdős identified order ten as the first unresolved case and expected nonexistence. Lam, Thiel and Swiercz ruled out order ten. Bright and coauthors independently supplied checkable SAT nonexistence certificates.",
+    "revision": "cfe65f2654280718ccfc9117ea3cf5f95739d1c4",
+    "sha256": "85199708a7159471dbb1dfed19a8955927718e427cb961e7697ec55a900e6830"
+  },
+  "source_digest": "85199708a7159471dbb1dfed19a8955927718e427cb961e7697ec55a900e6830",
+  "sources": {
+    "README.md": {
+      "sha256": "85199708a7159471dbb1dfed19a8955927718e427cb961e7697ec55a900e6830"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Existence of a nondegenerate finite projective plane of order ten. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (P L : Type) (incidence : Membership P L) (_ : Fintype P) (_ : Fintype L)\n    (plane : @Configuration.ProjectivePlane P L incidence),\n    @Configuration.ProjectivePlane.order P L incidence plane = 10\n",
+    "state": "preparing",
+    "target_digest": "4c302374551dc10ea4a1a32f92dfeca05b2f474fe31d7aafb71f001bba35c856"
+  },
+  "target_id": "proposition"
+}
